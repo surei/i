@@ -1,0 +1,1028 @@
+Libraries required in matlab are - 
+huffmandict
+Image Processing Toolbox
+Signal Processing Toolbox
+Communications Toolbox
+
+---------------Practical No 1---------------
+---------------Q1 Imread---------------
+i=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+imshow(i)
+
+---------------Q2 imfinfo---------------
+info=imfinfo('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+disp(info)
+
+---------------Q3 size---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+size(img)
+
+---------------Q4 imshow---------------
+i=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+imshow(i);
+
+---------------Q5 whos---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+whos img;
+
+---------------Q6 rgb2gray---------------
+a=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+b=rgb2gray(a);
+imshow(b)
+
+---------------Q7 plot---------------
+x=[1.2,3,4];
+y=[3,2,7];
+plot(x,y)
+
+---------------Q8 imbinarize---------------
+a=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+gray=rgb2gray(a);
+BW=imbinarize(gray);
+imshow(BW);
+
+---------------Practical No 2---------------
+---------------Q1 sliceviewer---------------
+i=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+cmap=parula(6);
+sliceViewer(i,'Colormap',cmap);
+
+---------------Q2 imcrop---------------
+i=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+[j,rectangle]=imcrop(i);
+figure;
+imshow(j);
+title('Cropped Image');
+
+---------------Q3 imrotate---------------
+i=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+l=imrotate(i,-180,'bicubic','crop');
+figure;
+imshow(l);
+title('Rotated Image');
+
+---------------Q4 imrescale---------------
+i=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+i_rescaled=rescale(i);
+figure;
+imshow(i_rescaled);
+title('Rescaled Image [0,1]');
+
+---------------Q5 viewer---------------
+i=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg')
+l=imrotate(i,-180,'bicubic','crop')
+figure,imshow(l)
+viewer=viewer3d
+i=imageshow('C:\Users\khush\OneDrive\Desktop/weird.jpg',Parent=viewer);
+viewer=viewer2d
+i=imageshow('C:\Users\khush\OneDrive\Desktop/weird.jpg',Parent=viewer);
+
+---------------Q6 immovie---------------
+load mri
+mov=immovie(D,map)
+implay(mov)
+
+---------------Q7 zoom---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+figure;
+imshow(img);
+title('Zoom Example');
+zoom on
+
+---------------Q8 colormap---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+grayImg=rgb2gray(img);
+figure;
+imshow(grayImg);
+title('Colormap');
+colormap(parula);
+colorbar;
+
+---------------Q9 colorbar---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+grayImg=rgb2gray(img);
+figure;
+imshow(grayImg);
+colormap(parula);
+colorbar;
+cb=colorbar;
+cb.Label.String='Pixel Intensity';
+
+---------------Q10 mesh---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+grayImg=rgb2gray(img);
+[X,Y]=meshgrid(1:size(grayImg,2),1:size(grayImg,1));
+mesh(X,Y,double(grayImg));
+colormap(jet);
+colorbar;
+
+---------------Practical No 3---------------
+---------------Q1 Contrast---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+gray=rgb2gray(img);
+contrast_img=imadjust(gray);
+figure;
+subplot(1,2,1),imshow(gray),title('Original');
+subplot(1,2,2),imshow(contrast_img),title('Contrast Enhanced');
+
+---------------Q2 Sharpen---------------
+img=imread("arnzzz.jpg");
+gray=rgb2gray(img);
+sharp_img=imsharpen(gray);
+figure;
+subplot(1,2,1),imshow(gray),title('Original');
+subplot(1,2,2),imshow(sharp_img),title('Sharpened');
+
+---------------Q3 imfuse---------------
+img1=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+img2=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+fused_img=imfuse(img1,img2,'blend');
+imshow(fused_img);
+
+---------------Q4 montage---------------
+img1=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+img2=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+montage({img1,img2});
+
+---------------Q5 squeeze---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+img=reshape(img,size(img,1),size(img,2),1,size(img,3));
+squeezed_img=squeeze(img);
+imshow(squeezed_img);
+
+---------------Q6 histogram---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+gray=rgb2gray(img);
+imhist(gray);
+
+---------------Q7 histeq---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+gray=rgb2gray(img);
+eq_img=histeq(gray);
+imshow(eq_img);
+
+---------------Q8 rgb2hsv---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+hsv_img=rgb2hsv(img);
+imshow(hsv_img);
+
+---------------Q9 imresize---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+resized_img=imresize(img,[256 256]);
+imshow(resized_img);
+
+---------------Q10 imnoise---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+noisy_img=imnoise(img,'gaussian');
+imshow(noisy_img);
+
+---------------Q11 hsv2rgb---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+hsv_img=rgb2hsv(img);
+gray_img=rgb2gray(hsv2rgb(hsv_img));
+imshow(gray_img);
+
+---------------Q12 imshowpair---------------
+img1=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+img2=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+imshowpair(img1,img2,'montage');
+
+
+---------------Practical No 4---------------
+gray=rgb2gray(img);
+kernel=[1 0 -1;1 0 -1;1 0 -1];
+conv_img=conv2(double(gray),kernel,'same');
+corr_img=imfilter(double(gray),kernel,'corr');
+figure;
+subplot(1,3,1),imshow(gray),title('Original');
+subplot(1,3,2),imshow(uint8(conv_img)),title('Convolution');
+subplot(1,3,3),imshow(uint8(corr_img)),title('Correlation');
+
+---------------Basic Convolution---------------
+x=[1 2;3 4];
+h=[5 6;7 8];
+v=conv2(x,h,'same');
+disp(v);
+
+---------------Circular Convolution---------------
+x=[1,2,3,4];
+h=[1,10,1,10];
+X=fft(x);
+H=fft(h);
+y=ifft(X.*H);
+disp('Circular Convolution Result:');
+disp(real(y));
+
+---------------Circular Correlation---------------
+clc
+clear all
+close all
+x=[5 10;15 20];
+h=[3 6;9 12];
+h1=fliplr(h)
+h2=flipud(h1);
+x1=fft2(x);
+h3=fft2(h2);
+y1=x1.*h3;
+y2=ifft2(y1);
+
+x=[10 4,7 8];
+h=[3 3,5 4];
+h1=fliplr(h);
+h2=flipud(h1);
+x1=fft2(x);
+h3=fft2(h2);
+y1=x1.*h3;
+y2=ifft2(y1);
+disp(y1);
+disp('y[ m, n]=');
+disp(y2);
+
+---------------Auto Correlation---------------
+x=input('Enter the sequence x[n]: ');
+rxx=xcorr(x,x);
+disp('Auto-correlation sequence:')
+disp(rxx)
+n=-(length(x)-1):(length(x)-1);
+stem(n,rxx)
+xlabel('Lag')
+ylabel('Amplitude')
+title('Auto-Correlation of x')
+grid on
+
+---------------Cross Correlation---------------
+x=input('Enter first sequence x[n]: ');
+y=input('Enter second sequence y[n]: ');
+rxy=xcorr(x,y);
+disp('Cross-correlation sequence:')
+disp(rxy)
+n=-(length(x)-1):(length(y)-1);
+stem(n,rxy)
+xlabel('Lag')
+ylabel('Amplitude')
+title('Cross-Correlation of x and y')
+grid on
+
+---------------Practical No 5---------------
+---------------Q1 DFT---------------
+i=[1 2 3 4;1 2 3 4;1 2 3 4;1 2 3 4];
+k=dftmtx(4);
+o=k*i*k';
+disp('Input image:');
+disp(i);
+disp('Kernel:');
+disp(k);
+disp('Output after dft:');
+disp(o);
+
+---------------DFT without toolbox---------------
+i=[1 2 3 4;1 2 3 4;1 2 3 4;1 2 3 4];
+N=4;
+n=0:N-1;
+m=n';
+k=exp(-1j*2*pi*m*n/N);
+o=k*i*k';
+disp('Input image:');
+disp(i);
+disp('Kernel:');
+disp(k);
+disp('Output after dft:');
+disp(o);
+
+---------------DFT Image---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+gray=rgb2gray(img);
+dft1=fft(gray);
+figure;
+subplot(1,2,1),imshow(gray),title('Original');
+subplot(1,2,2),imshow(log(1+abs(dft1)),[]),title('DFT');
+
+---------------Q2 2D DFT---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+gray=rgb2gray(img);
+dft2=fft2(gray);
+figure;
+subplot(1,2,1),imshow(gray),title('Original');
+subplot(1,2,2),imshow(log(1+abs(dft2)),[]),title('2D DFT');
+
+---------------Q3 Rotation---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+rot_45=imrotate(img,45);
+rot_90=imrotate(img,90);
+rot_180=imrotate(img,180);
+figure;
+subplot(2,2,1),imshow(img),title('Original');
+subplot(2,2,2),imshow(rot_45),title('45 Degree');
+subplot(2,2,3),imshow(rot_90),title('90 Degree');
+subplot(2,2,4),imshow(rot_180),title('180 Degree');
+
+---------------Q4 Image Blending---------------
+img1=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+img2=imread('C:\Users\khush\OneDrive\Desktop\weird.jpg');
+blend_img=imfuse(img1,img2,'blend');
+figure;
+subplot(1,2,1),imshow(img1),title('Image 1');
+subplot(1,2,2),imshow(blend_img),title('Blended Image');
+
+---------------Q5 FFT---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+gray=rgb2gray(img);
+fft_img=fftshift(fft2(gray));
+figure;
+subplot(1,2,1),imshow(gray),title('Original');
+subplot(1,2,2),imshow(log(1+abs(fft_img)),[]),title('FFT');
+
+---------------Q6 FFT2---------------
+f=zeros(30,30);
+f(5:24,13:17)=1;
+F=fft2(f);
+absF=abs(F);
+lo=log(abs(F));
+imshow(lo,[-2,5],InitialMagnification='fit');
+colormap(jet)
+
+---------------Practical No 6---------------
+---------------Q1 Haar Transform---------------
+clear all;
+close all;
+clc;
+n=input('Enter the basis matrix dimension: ');
+m=n;
+for u=0:n-1
+for v=0:n-1
+for x=0:n-1
+for y=0:n-1
+powervalue=0;
+sn=log2(n);
+for i=0:sn-1
+a=dec2bin(x,sn);
+b=bin2dec(a(sn-i));
+c=dec2bin(y,sn);
+d=bin2dec(c(sn-i));
+e=dec2bin(u,sn);
+f=bin2dec(e(sn-i));
+e=dec2bin(v,sn);
+a=bin2dec(e(sn-i));
+powervalue=powervalue+(b*f+d*a);
+end
+basis{u+1,v+1}(x+1,y+1)=(-1)^powervalue;
+end
+end
+end
+end
+mag=basis;
+figure(4)
+k=1;
+for i=1:m
+for j=1:n
+subplot(m,n,k)
+imshow(mag{i,j})
+k=k+1;
+end
+end
+
+---------------Q2 Hadamard Transform---------------
+clc;
+clear;
+close all;
+disp('--- Hadamard Matrix Generation ---');
+n=input('Enter order (must be power of 2): ');
+if mod(log2(n),1)~=0
+disp('Error: Order must be a power of 2 (1,2,4,8,16...)');
+else
+H=1;
+while size(H,1)<n
+H=[H H;H -H];
+end
+disp('Hadamard Matrix:');
+disp(H);
+figure;
+imagesc(H);
+colormap(gray);
+colorbar;
+title('Hadamard Matrix Visualization');
+end
+
+---------------Q3 Walsh Transform---------------
+clear all;
+close all;
+clc;
+n=input('Enter the basis matrix dimension:');
+m=n;
+for u=0:n-1
+for v=0:n-1
+for x=0:n-1
+for y=0:n-1
+powervalue=1;
+sn=log2(n);
+for i=0:sn-1
+a=dec2bin(x,sn);
+b=bin2dec(a(sn-i));
+c=dec2bin(y,sn);
+d=bin2dec(c(sn-i));
+e=dec2bin(u,sn);
+f=bin2dec(e(i+1));
+e=dec2bin(v,sn);
+a=bin2dec(e(i+1));
+powervalue=powervalue*(-1)^(b*f+d*a);
+end
+basis{u+1,v+1}(x+1,y+1)=powervalue;
+end
+end
+end
+end
+mag=basis;
+figure(1)
+k=1;
+for i=1:m
+for j=1:n
+subplot(m,n,k)
+imshow(mag{i,j})
+k=k+1;
+end
+end
+
+---------------Q4 DCT Transform---------------
+m=input('Enter the basis matrix dimension: ');
+n=m;
+alpha2=ones(1,n)*sqrt(2/n);
+alpha2(1)=sqrt(1/n);
+alpha1=ones(1,m)*sqrt(2/m);
+alpha1(1)=sqrt(1/m);
+a=cell(m,n);
+for u=0:m-1
+for v=0:n-1
+for x=0:m-1
+for y=0:n-1
+a{u+1,v+1}(x+1,y+1)=alpha1(u+1)*alpha2(v+1)*cos((2*x+1)*u*pi/(2*n))*cos((2*y+1)*v*pi/(2*n));
+end
+end
+end
+end
+end
+mag=a;
+figure(3)
+k=1;
+for i=1:m
+for j=1:n
+subplot(m,n,k)
+imagesc(mag{i,j});
+colormap gray;
+axis off;
+k=k+1;
+end
+end
+
+---------------Q5 Slant Transform---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+if size(img,3)==3
+img=rgb2gray(img);
+end
+img=im2double(img);
+figure;
+imshow(img);
+title('Original Image');
+a=sqrt(2)/sqrt(5);
+S4=[0.5 0.5 0.5 0.5;a a/2 -a/2 -a;0.5 -0.5 -0.5 0.5;a/2 -a a -a/2];
+if norm(S4*S4'-eye(4))>1e-10
+warning('Slant matrix is not perfectly orthogonal. Check parameters.');
+end
+blockSize=4;
+fun=@(block_struct)S4*block_struct.data*S4';
+slantTransformed=blockproc(img,[blockSize blockSize],fun);
+figure;
+imshow(log(1+abs(slantTransformed)),[]);
+title('Slant Transform Coefficients');
+
+---------------Q6 KL Transform---------------
+clc;
+clear;
+close all;
+disp('--- Karhunen-Loève (KL) Transform ---');
+X=input('Enter data matrix (e.g. [1 2 3; 4 5 6]): ');
+mean_X=mean(X,2);
+X_centered=X-mean_X;
+C=cov(X_centered');
+[V,D]=eig(C);
+[eigenvalues,index]=sort(diag(D),'descend');
+V=V(:,index);
+Y=V'*X_centered;
+disp('Mean Vector:');
+disp(mean_X);
+disp('Covariance Matrix:');
+disp(C);
+disp('Eigenvalues:');
+disp(eigenvalues);
+disp('Eigenvectors (Transformation Matrix):');
+disp(V);
+disp('KL Transformed Data:');
+disp(Y);
+
+---------------Q7 Z Transform---------------
+close all;
+clear all;
+clc;
+[x,y]=meshgrid(-pi:1.09:pi);
+z=62*sin(x)-22*cos(y);
+surf(x,y,z),
+axis([-4,-4 4,-4 3])
+
+---------------Q8 SVD Transform---------------
+A=rand(5,4)*10;
+disp('Original Matrix A:');
+disp(A);
+[U,S,V]=svd(A);
+disp('Matrix U:');
+disp(U);
+disp('Singular Values (Diagonal of S):');
+disp(diag(S));
+disp('Matrix V:');
+disp(V);
+A_reconstructed=U*S*V';
+disp('Reconstructed Matrix (Full SVD):');
+disp(A_reconstructed);
+k=2;
+S_reduced=S;
+S_reduced(k+1:end,k+1:end)=0;
+A_approx=U*S_reduced*V';
+disp(['Reconstructed Matrix using top ',num2str(k),' singular values:']);
+disp(A_approx);
+
+---------------Q9 Radon Transform---------------
+I=zeros(100,100);
+I(25:75,25:75)=1;
+theta=0:180;
+[R,xp]=radon(I,theta);
+imshow(R,[],'Xdata',theta,'Ydata',xp,'InitialMagnification','fit')
+xlabel('\theta (degrees)')
+ylabel('x''')
+colormap(gca,hot),colorbar
+
+---------------Q1 Image Negative---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+neg_img=imcomplement(img);
+figure;
+subplot(1,2,1),imshow(img),title('Original');
+subplot(1,2,2),imshow(neg_img),title('Negative');
+
+---------------Q2 Threshold---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+gray=rgb2gray(img);
+bw=gray>128;
+figure;
+subplot(1,2,1),imshow(gray),title('Original');
+subplot(1,2,2),imshow(bw),title('Threshold');
+
+---------------Q3 Gray Level Slicing---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+gray=rgb2gray(img);
+low=100;
+high=150;
+slice=gray;
+slice(gray<low|gray>high)=0;
+figure;
+subplot(1,2,1),imshow(gray),title('Original');
+subplot(1,2,2),imshow(slice),title('Gray Level Slicing');
+
+---------------Q4 Bit Plane---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+gray=rgb2gray(img);
+figure;
+subplot(3,3,1),imshow(gray),title('Original');
+for i=1:8
+bit_img=bitget(gray,i)*255;
+subplot(3,3,i+1),imshow(uint8(bit_img)),title(['Bit Plane ',num2str(i)]);
+end
+
+---------------Q5 Log Transform---------------
+i=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg')
+L=155
+c=L/log10(1+L)
+d=c*log10(1+double(i))
+imshow(uint8(d));title("log transformed")
+
+---------------Q6 Power Law---------------
+a=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg')
+a=rgb2gray(a)
+gamma=1.7:1.7
+d=double(a).^gamma
+figure
+subplot(2,2,1)
+imshow(uint8(a));title("Original image")
+subplot(2,1,2)
+imshow(uint8(d));title("Power law transformed");
+
+---------------Q7 Brightness---------------
+a=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+b=double(a)+150;
+c=double(a)-100;
+figure;
+subplot(1,3,1),imshow(a),title('Original');
+subplot(1,3,2),imshow(uint8(b)),title('Increase Brightness');
+subplot(1,3,3),imshow(uint8(c)),title('Decrease Brightness');
+
+---------------Q8 Contrast---------------
+a=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+d=double(a)*2;
+e=double(a)*0.5;
+figure;
+subplot(1,3,1),imshow(a),title('Original');
+subplot(1,3,2),imshow(uint8(d)),title('Increase Contrast');
+subplot(1,3,3),imshow(uint8(e)),title('Decrease Contrast');
+
+---------------Brightness & Contrast---------------
+a=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg')
+b=double(a)+150
+subplot(2,2,1)
+imshow(uint8(b));title("increase the brightnesss")
+c=double(a)-100
+subplot(2,2,2)
+imshow(uint8(c));title("decrease the brightness")
+d=double(a)*2
+subplot(2,2,3)
+imshow(uint8(d));title("increases the contrast")
+e=double(a)*0.5
+subplot(2,2,4)
+imshow(uint8(e));title("decreases the contrast");
+Practical No :- 8------------------------------------------------
+---------------Q1 Low pass filter---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+gray=rgb2gray(img);
+h=fspecial('average',[5 5]);
+lp_img=imfilter(gray,h);
+figure;
+subplot(1,2,1),imshow(gray),title('Original');
+subplot(1,2,2),imshow(lp_img),title('Low Pass Filter');
+
+---------------Q2 High pass filter---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+gray=rgb2gray(img);
+h=fspecial('laplacian',0.2);
+hp_img=imfilter(gray,h);
+figure;
+subplot(1,2,1),imshow(gray),title('Original');
+subplot(1,2,2),imshow(hp_img,[]),title('High Pass Filter');
+
+---------------Q3 Butterworth filter---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+gray=rgb2gray(img);
+gray=double(gray);
+[M,N]=size(gray);
+D0=50;
+n=2;
+[u,v]=meshgrid(1:N,1:M);
+D=sqrt((u-N/2).^2+(v-M/2).^2);
+H=1./(1+(D./D0).^(2*n));
+F=fftshift(fft2(gray));
+G=H.*F;
+g=real(ifft2(ifftshift(G)));
+figure;
+subplot(1,2,1),imshow(uint8(gray)),title('Original');
+subplot(1,2,2),imshow(uint8(g)),title('Butterworth Low Pass');
+
+---------------Q4 Gaussian filter---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+gray=rgb2gray(img);
+h=fspecial('gaussian',[5 5],1);
+g_img=imfilter(gray,h);
+figure;
+subplot(1,2,1),imshow(gray),title('Original');
+subplot(1,2,2),imshow(g_img),title('Gaussian Filter');
+
+---------------Q5 Noise filter---------------
+img=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+noise_img=imnoise(img,'salt & pepper',0.02);
+figure;
+subplot(1,2,1),imshow(img),title('Original');
+subplot(1,2,2),imshow(noise_img),title('Noisy Image');
+
+---------------Q6 filter image bandwidth---------------
+rng default
+x=rand(2,15)
+b=1
+a=[1-0.2]
+y=filter(b,a,x,[],2)
+t=0:length(x)-1;
+plot(t,x(1,:))
+hold on
+plot(t,y(1,:))
+legend('Input data','filtered data');
+title('First row')
+figure
+plot(t,x(2,:))
+hold on
+plot(t,y(2,:))
+legend('Input data','filtered data');
+title('Second row')
+
+---------------Q7 filter using random & sin---------------
+t=linspace(-pi,pi,100);
+rng default
+x=sin(t)+0.25*rand(size(t))
+windowSize=5
+b=(1/windowSize)*ones(1,windowSize)
+a=1
+y=filter(b,a,x)
+plot(t,x)
+hold on
+plot(t,y)
+legend('Input data','filtered data');
+
+---------------Q8 salt & pepper---------------
+i=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+imshow(i)
+j=imnoise(i,'salt & pepper',0.20)
+imshow(j)
+
+
+---------------Q1 Erosion---------------
+a=rgb2gray(imread("C:\Users\khush\OneDrive\Desktop/weird2.jpeg"));
+b=[1 1 1;1 1 1;1 1 1];
+a1=imdilate(a,b);
+a2=imerode(a,b);
+figure,imshow(a),title('Original Image')
+figure,imshow(a2),title('Eroded image')
+
+---------------Q2 Dilation---------------
+a=rgb2gray(imread("C:\Users\khush\OneDrive\Desktop/weird2.jpeg"));
+b=[1 1 1;1 1 1;1 1 1];
+a1=imdilate(a,b);
+a2=imerode(a,b);
+figure,imshow(a),title('Original Image')
+figure,imshow(a1),title('Dilated image')
+
+---------------Q3 Opening image---------------
+a=imread("C:\Users\khush\OneDrive\Desktop/weird2.jpeg");
+b=[1 1 1;1 1 1;1 1 1];
+a1=imopen(a,b);
+a2=imclose(a,b);
+subplot(1,2,1),imshow(a1),title('Opened image')
+
+---------------Q4 Closing---------------
+a=imread("C:\Users\khush\OneDrive\Desktop/weird2.jpeg");
+b=[1 1 1;1 1 1;1 1 1];
+a1=imopen(a,b);
+a2=imclose(a,b);
+subplot(1,2,1),imshow(a1),title('Opened image')
+subplot(1,2,2),imshow(a2),title('Closed image')
+
+---------------Q5 RGB---------------
+I=imread("C:\Users\khush\OneDrive\Desktop/weird2.jpeg");
+figure;
+subplot(2,2,1);
+imshow(I);
+xlabel('original image')
+grid on;
+R=I(:,:,1);
+subplot(2,2,2);
+imshow(R);
+xlabel('RED component is extracted')
+grid on;
+G=I(:,:,2);
+subplot(2,2,3);
+imshow(G);
+xlabel('GREEN component is extracted')
+grid on;
+B=I(:,:,3);
+subplot(2,2,4);
+imshow(B);
+xlabel('BLUE component is extracted')
+grid on;
+
+---------------Q6 Histogram equalization---------------
+close all;
+clear all;
+clc;
+I=imread("C:\Users\khush\OneDrive\Desktop/weird2.jpeg");
+imshow(I),figure;
+I=im2double(I);
+hsv=rgb2hsv(I);
+h=hsv(:,:,1);
+s=hsv(:,:,2);
+v=hsv(:,:,3);
+pixels=numel(h);
+darks=find(v<0.2);
+lights=find(s<0.05 & v>0.85);
+h(darks)=-1;
+h(lights)=-1;
+black=numel(darks)/pixels;
+white=numel(lights)/pixels;
+red=numel(find((h>0.9167 | h<=0.083) & h==-1))/pixels;
+yellow=numel(find(h>0.083 & h<=0.25))/pixels;
+green=numel(find(h>0.25 & h<=0.4167))/pixels;
+cyan=numel(find(h>0.4167 & h<=0.5833))/pixels;
+blue=numel(find(h>0.5833 & h<=0.75))/pixels;
+magenta=numel(find(h>0.75 & h<=0.9167))/pixels;
+hold on;
+fill([0 0 1 1],[0 red red 0],'r');
+fill([1 1 2 2],[0 yellow yellow 0],'y');
+fill([2 2 3 3],[0 green green 0],'g');
+fill([3 3 4 4],[0 cyan cyan 0],'c');
+fill([4 4 5 5],[0 blue blue 0],'b');
+fill([5 5 6 6],[0 magenta magenta 0],'m');
+fill([6 6 7 7],[0 white white 0],'W');
+fill([7 7 8 8],[0 black black 0],'k');
+axis([0 8 0 1]);
+
+---------------Q7 Histogram---------------
+coverimage=imread("C:\Users\khush\OneDrive\Desktop/weird2.jpeg");
+Red=coverimage(:,:,1);
+Green=coverimage(:,:,2);
+Blue=coverimage(:,:,3);
+[yRed,x]=imhist(Red);
+[yGreen,x]=imhist(Green);
+[yBlue,x]=imhist(Blue);
+subplot(1,2,1);
+plot(x,yRed,'Red',x,yGreen,'Green',x,yBlue,'Blue');
+title('Histogram of Cover image','FontSize',1);
+subplot(1,2,2);
+bar(yRed,'Red'),hold on,bar(yGreen,'Green'),hold on,bar(yBlue,'Blue');
+title('Histogram of Stego image','FontSize',1);
+
+---------------Q8 YCbCr---------------
+RGB=imread("C:\Users\khush\OneDrive\Desktop/weird2.jpeg");
+figure;
+imshow(RGB);
+title('Original Image in RGB Color Space');
+YCBCR=rgb2ycbcr(RGB);
+figure;
+imshow(YCBCR);
+title('Image in YCbCr Color Space');
+Y=YCBCR(:,:,1);
+Cb=YCBCR(:,:,2);
+Cr=YCBCR(:,:,3);
+figure;
+subplot(1,3,1);imshow(Y);title('Y (Luminance) Channel');
+subplot(1,3,2);imshow(Cb);title('Cb (Chrominance Blue) Channel');
+subplot(1,3,3);imshow(Cr);title('Cr (Chrominance Red) Channel');
+
+---------------Q9 Color image quantization---------------
+RGB=imread('peppers.png');
+imshow(RGB);
+title('Original RGB Image');
+Q=16;
+[X,map]=rgb2ind(RGB,Q);
+figure;
+imshow(X,map);
+title(['Quantized Image with ',num2str(Q),' Colors']);
+
+
+---------------Q10 Smoothening---------------
+A=imread("C:\Users\khush\OneDrive\Desktop/weird2.jpeg");
+R=medfilt2(A(:,:,1),[3 3]);
+G=medfilt2(A(:,:,2),[3 3]);
+B_channel=medfilt2(A(:,:,3),[3 3]);
+B_smoothed=cat(3,R,G,B_channel);
+imshowpair(A,B_smoothed,'montage')
+
+---------------Q11 Sharpening---------------
+A=imread("C:\Users\khush\OneDrive\Desktop/weird2.jpeg");
+B=imsharpen(A);
+imshowpair(A,B,'montage');
+
+---------------Q12 Pseudo color---------------
+clc;
+clear all;
+input_img=imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg');
+[m n]=size(input_img);
+input_img=double(input_img);
+for i=1:m
+for j=1:n
+if input_img(i,j)>=0 & input_img(i,j)<50
+output_img(i,j,1)=input_img(i,j)+50;
+output_img(i,j,2)=input_img(i,j)+100;
+output_img(i,j,3)=input_img(i,j)+10;
+end
+if input_img(i,j)>=50 & input_img(i,j)<100
+output_img(i,j,1)=input_img(i,j)+35;
+output_img(i,j,2)=input_img(i,j)+128;
+output_img(i,j,3)=input_img(i,j)+10;
+end
+if input_img(i,j)>=100 & input_img(i,j)<150
+output_img(i,j,1)=input_img(i,j)+152;
+output_img(i,j,2)=input_img(i,j)+130;
+output_img(i,j,3)=input_img(i,j)+15;
+end
+if input_img(i,j)>=150 & input_img(i,j)<200
+output_img(i,j,1)=input_img(i,j)+50;
+output_img(i,j,2)=input_img(i,j)+140;
+output_img(i,j,3)=input_img(i,j)+25;
+end
+if input_img(i,j)>=200 & input_img(i,j)<=256
+output_img(i,j,1)=input_img(i,j)+128;
+output_img(i,j,2)=input_img(i,j)+180;
+output_img(i,j,3)=input_img(i,j)+45;
+end
+end
+end
+subplot(2,2,1),imshow(uint8(input_img)),title('Input Image')
+subplot(2,2,2),imshow(uint8(output_img)),title('Pseudo Coloured Image')
+
+---------------Q1 Basic segmentation---------------
+a=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
+b=rgb2ycbcr(a);
+mask=b(:,:,2)>120;
+figure;
+subplot(1,2,1),imshow(a),title('Original');
+subplot(1,2,2),imshow(mask),title('Segmented');
+
+---------------Q2 Edge detection---------------
+A=im2double(imread('C:\Users\khush\OneDrive\Desktop/weird2.jpeg'));
+R=A(:,:,1);
+G=A(:,:,2);
+B=A(:,:,3);
+combineEdges=@(method)edge(R,method)|edge(G,method)|edge(B,method);
+sobelEdge=combineEdges('sobel');
+prewittEdge=combineEdges('prewitt');
+robertsEdge=combineEdges('roberts');
+cannyEdge=combineEdges('canny');
+logEdge=combineEdges('log');
+h=fspecial('log',[5 5],0.5);
+zeroEdge=edge(imfilter(R,h),'zerocross')|edge(imfilter(G,h),'zerocross')|edge(imfilter(B,h),'zerocross');
+figure;
+subplot(2,3,1),imshow(sobelEdge),title('Sobel');
+subplot(2,3,2),imshow(prewittEdge),title('Prewitt');
+subplot(2,3,3),imshow(robertsEdge),title('Roberts');
+subplot(2,3,4),imshow(cannyEdge),title('Canny');
+subplot(2,3,5),imshow(logEdge),title('LoG');
+subplot(2,3,6),imshow(zeroEdge),title('Zero-Cross');
+
+
+
+Q3) Hough Transform----------
+RGB=imread("C:\Users\khush\OneDrive\Desktop/weird2.jpeg");
+I=rgb2gray(RGB);
+BW=edge(I,"canny");
+[H,T,R]=hough(BW,"RhoResolution",0.5,"Theta",-90:0.5:89);
+subplot(2,1,1);
+imshow(RGB);
+title('Original Image');
+subplot(2,1,2);
+imshow(imadjust(rescale(H)),'XData',T,'YData',R,'InitialMagnification','fit');
+xlabel('\theta'),ylabel('\rho');
+title('Hough Transform');
+axis on,axis normal,hold on;
+colormap("hot");
+
+
+Q4) Run length encoding-----------
+clc
+clear
+close all
+choice=input('Enter 1 for Encoding, 2 for Decoding: ');
+if choice==1
+a=input('Enter the array: ');
+if isempty(a)
+disp('Empty array');
+return;
+end
+b=[];
+c=1;
+for i=1:length(a)-1
+if a(i)==a(i+1)
+c=c+1;
+else
+b=[b c a(i)];
+c=1;
+end
+end
+b=[b c a(end)];
+disp('Encoded array:')
+disp(b)
+elseif choice==2
+a=input('Enter the encoded array (in []): ');
+if isempty(a)||mod(length(a),2)~=0
+disp('Invalid encoded array');
+return;
+end
+counts=a(1:2:end);
+values=a(2:2:end);
+counts=counts(:)';
+values=values(:)';
+u=[];
+for i=1:length(counts)
+u=[u repmat(values(i),1,counts(i))];
+end
+disp('Decoded array:')
+disp(u)
+else
+disp('Invalid choice');
+end
+
+
+Q5) Huff man encoding--------------
+clc;
+clear;
+symbols = [1 2 3];
+probabilities = [0.1 0.1 0.8];
+[dict, avglen] = huffmandict(symbols, probabilities);
+disp('Huffman Code Dictionary:');
+disp(dict);
+disp(['Average Code Length: ', num2str(avglen)]);
+signal_in = [3 3 1 3 3 3 3 3 3 2 3 1];
+encoded_signal = huffmanenco(signal_in, dict);
+disp(['Length of original signal: ', num2str(length(signal_in))]);
+disp(['Length of encoded signal (bits): ', num2str(length(encoded_signal))]);
+decoded_signal = huffmandeco(encoded_signal, dict);
+is_equal = isequal(signal_in, decoded_signal);
+disp(['Decoded signal matches original: ', num2str(is_equal)]);
