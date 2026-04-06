@@ -5,32 +5,14 @@ Signal Processing Toolbox
 Communications Toolbox
 
 ---------------Practical No 1---------------
----------------Q1 Imread---------------
 i=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
 imshow(i)
-
----------------Q2 imfinfo---------------
-info=imfinfo('C:\Users\khush\OneDrive\Desktop/weird.jpg');
 disp(info)
-
----------------Q3 size---------------
-img=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
 size(img)
-
----------------Q4 imshow---------------
-i=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
 imshow(i);
-
----------------Q5 whos---------------
-img=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
 whos img;
-
----------------Q6 rgb2gray---------------
-a=imread('C:\Users\khush\OneDrive\Desktop/weird.jpg');
 b=rgb2gray(a);
 imshow(b)
-
----------------Q7 plot---------------
 x=[1.2,3,4];
 y=[3,2,7];
 plot(x,y)
