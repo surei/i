@@ -1,3 +1,17 @@
+python -m pip install nltk spacy scikit-learn pandas
+python -m spacy download en_core_web_sm
+
+
+pehle upr wla ccommand phir yeh niche wla idle ke cmd m
+
+import nltk
+nltk.download('punkt')
+nltk.download('wordnet')
+nltk.download('stopwords')
+
+------------------------------------
+
+
 Practical 1: Tokenization and N-gram Model-------------
 
 import nltk
